@@ -123,6 +123,7 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
         StringAssert.Contains("cannot be null or empty", exception.Message);
     }
 
+    [Test]
     public async Task RoleListValidation_WhenDuplicates_ThrowsError()
     {
         // arrange
