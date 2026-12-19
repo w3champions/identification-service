@@ -42,7 +42,7 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
         }
 
         // act & assert
-        Assert.DoesNotThrowAsync(async () =>
+        await Assert.DoesNotThrowAsync(async () =>
         {
             await _validator.ValidatePermissionList(permissions.Select(p => p.Id).ToList());
         }, "Unexpected HttpException");
@@ -65,7 +65,7 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
         }
 
         // act & assert
-        var ex = Assert.ThrowsAsync<HttpException>(async () => await _validator.ValidatePermissionList(permissions.Select(x => x.Id).ToList()));
+        var ex = await Assert.ThrowsAsync<HttpException>(async () => await _validator.ValidatePermissionList(permissions.Select(x => x.Id).ToList()));
 
         Assert.AreEqual(404, ex.StatusCode);
         StringAssert.Contains("Permissions: ", ex.Message);
@@ -123,7 +123,8 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
         StringAssert.Contains("cannot be null or empty", exception.Message);
     }
 
-    public void RoleListValidation_WhenDuplicates_ThrowsError()
+    [Test]
+    public async Task RoleListValidation_WhenDuplicates_ThrowsError()
     {
         // arrange
         var role1 = _fixture.Create<Role>();
@@ -136,7 +137,7 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
         roleList.Add(role1);
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _validator.ValidateRoleList(roleList.Select(x => x.Id).ToList());
         });
@@ -151,7 +152,7 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
     [TestCase("", TestName = "UserValidationHttp_BattleTagIsEmptyString_Throws400")]
     [TestCase(null, TestName = "UserValidationHttp_BattleTagIsNull_Throws400")]
     [TestCase("incorrectlyFormattedBattletag#1", TestName = "UserValidationHttp_BattleTagIsIncorrectFormat_Throws400")]
-    public void UserValidation_ThrowsCorrectErrors(string tag)
+    public async Task UserValidation_ThrowsCorrectErrors(string tag)
     {
         var user = new User()
         {
@@ -162,19 +163,19 @@ public class RolesAndPermissionsValidatorIntegrationTests : IntegrationTestBase
         if (!string.IsNullOrEmpty(user.Id) &&
             user.Id == "Cepheid#1467")
         {
-            Assert.DoesNotThrowAsync(async () => await _validator.ValidateCreateUser(user));
+            await Assert.DoesNotThrowAsync(async () => await _validator.ValidateCreateUser(user));
             Assert.Pass();
         }
 
         if (user.Id == "incorrectlyFormattedBattletag#1")
         {
-            var ex = Assert.ThrowsAsync<HttpException>(async () => await _validator.ValidateCreateUser(user));
+            var ex = await Assert.ThrowsAsync<HttpException>(async () => await _validator.ValidateCreateUser(user));
             Assert.AreEqual("BattleTag is not valid", ex.Message);
             Assert.AreEqual(400, ex.StatusCode);
             Assert.Pass();
         }
 
-        var exception = Assert.ThrowsAsync<HttpException>(async () => await _validator.ValidateCreateUser(user));
+        var exception = await Assert.ThrowsAsync<HttpException>(async () => await _validator.ValidateCreateUser(user));
         Assert.AreEqual(400, exception.StatusCode);
         StringAssert.Contains("cannot be null or empty", exception.Message);
     }

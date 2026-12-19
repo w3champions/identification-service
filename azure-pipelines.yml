@@ -16,7 +16,7 @@ steps:
   displayName: use specific .NET SDK
   inputs:
     packageType: 'sdk'
-    version: '8.0.x'
+    version: '10.0.x'
 
 # Restore project
 - task: DotNetCoreCLI@2

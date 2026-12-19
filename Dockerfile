@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 
 WORKDIR /app
 COPY Directory.Build.props .
@@ -13,11 +13,11 @@ RUN dotnet build ./W3ChampionsIdentificationService/W3ChampionsIdentificationSer
 
 RUN dotnet publish "./W3ChampionsIdentificationService/W3ChampionsIdentificationService.csproj" -c Release -o "../../app/out"
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build-env /app/out .
 
-ENV ASPNETCORE_URLS http://*:80
+ENV ASPNETCORE_HTTP_PORTS=80
 EXPOSE 80
 
 ENTRYPOINT ["dotnet", "W3ChampionsIdentificationService.dll"]

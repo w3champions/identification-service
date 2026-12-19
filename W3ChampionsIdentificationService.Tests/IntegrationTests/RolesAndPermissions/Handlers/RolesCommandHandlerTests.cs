@@ -62,7 +62,7 @@ public class RolesCommandHandlerTests : IntegrationTestBase
         await _permissionsRepository.DeletePermission(role.Permissions[0]);
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _rolesCommandHandler.CreateRole(role);
         });
@@ -83,7 +83,7 @@ public class RolesCommandHandlerTests : IntegrationTestBase
         await _rolesCommandHandler.CreateRole(role);
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _rolesCommandHandler.CreateRole(role);
         });
@@ -108,7 +108,7 @@ public class RolesCommandHandlerTests : IntegrationTestBase
         await AddPermissionsForRole(role);
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _rolesCommandHandler.CreateRole(role);
         });
@@ -159,7 +159,7 @@ public class RolesCommandHandlerTests : IntegrationTestBase
         updateRole.Id = role.Id;
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _rolesCommandHandler.UpdateRole(updateRole);
         });
@@ -190,7 +190,7 @@ public class RolesCommandHandlerTests : IntegrationTestBase
         updateRole.Description = description;
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _rolesCommandHandler.UpdateRole(updateRole);
         });
@@ -220,14 +220,14 @@ public class RolesCommandHandlerTests : IntegrationTestBase
 
     [Test]
     [Ignore("Ignore test because of Permissions design change")]
-    public void DeleteRole_RoleDoesntExist_ThrowsException()
+    public async Task DeleteRole_RoleDoesntExist_ThrowsException()
     {
         // arrange
         var role = _fixture.Create<Role>();
         role.Id = "moderator";
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _rolesCommandHandler.DeleteRole(role.Id);
         });
