@@ -44,7 +44,7 @@ public class MigrationsRepoTests : IntegrationTestBase
         var repo = new MigrationsRepository(_mongoClient, _appConfig);
         var attempts = 0;
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        await Assert.ThrowsAsync<InvalidOperationException>(async () =>
             await repo.RunIfNeeded("test_v1", () =>
             {
                 attempts++;

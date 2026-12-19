@@ -176,7 +176,7 @@ public class UsersRepoTests : IntegrationTestBase
 
         // act & assert
         await userRepo.CreateIndex();
-        Assert.DoesNotThrowAsync(async () => await userRepo.CreateIndex());
+        await Assert.DoesNotThrowAsync(async () => await userRepo.CreateIndex());
     }
 
     [Test]
@@ -306,7 +306,7 @@ public class UsersRepoTests : IntegrationTestBase
 
         // Act & Assert — inserting a user whose IdNormalized collides with the first
         var user2 = new User { Id = "FOO#1", BnetId = "101", Roles = new List<string>() };
-        var ex = Assert.ThrowsAsync<MongoWriteException>(
+        var ex = await Assert.ThrowsAsync<MongoWriteException>(
             async () => await userRepo.CreateUser(user2));
 
         Assert.IsNotNull(ex, "Expected MongoWriteException for duplicate-key violation.");

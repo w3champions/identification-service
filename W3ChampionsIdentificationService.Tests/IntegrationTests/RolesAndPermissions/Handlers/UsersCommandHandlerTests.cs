@@ -62,7 +62,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
 
     [Test]
     [Ignore("Ignore test because of Permissions design change")]
-    public void CreateUser_RoleDoesntExist_ThrowsException()
+    public async Task CreateUser_RoleDoesntExist_ThrowsException()
     {
         // arrange
         var roleList = new List<string>();
@@ -75,7 +75,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.CreateUser(user);
         });
@@ -87,7 +87,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
 
     [Test]
     [Ignore("Ignore test because of Permissions design change")]
-    public void CreateUser_InvalidRequest_ThrowsException()
+    public async Task CreateUser_InvalidRequest_ThrowsException()
     {
         // arrange
         var user = new User()
@@ -97,7 +97,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.CreateUser(user);
         });
@@ -125,7 +125,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
 
         // act
         await _usersCommandHandler.CreateUser(user);
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.CreateUser(user);
         });
@@ -152,7 +152,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.CreateUser(user);
         });
@@ -223,7 +223,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.UpdateUser(user2);
         });
@@ -257,7 +257,7 @@ public class UsersCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.UpdateUser(user2);
         });
@@ -294,10 +294,10 @@ public class UsersCommandHandlerTests : IntegrationTestBase
 
     [Test]
     [Ignore("Ignore test because of Permissions design change")]
-    public void DeleteUser_IdDoesntExist_ThrowsException()
+    public async Task DeleteUser_IdDoesntExist_ThrowsException()
     {
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await _usersCommandHandler.DeleteUser("idThatDoesntExist#1234");
         });

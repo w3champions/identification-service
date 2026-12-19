@@ -56,7 +56,7 @@ public class PermissionsCommandHandlerTests : IntegrationTestBase
         var result = await _permissionsRepository.GetAllPermissions();
 
         // assert
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await permissionsCommandHandler.CreatePermission(permission);
         }, "Does not throw a HttpException");
@@ -67,7 +67,7 @@ public class PermissionsCommandHandlerTests : IntegrationTestBase
 
     [Test]
     [TestCase(null, TestName = "CreatePermission_WithInvalidProperties_DescriptionIsNull_Throws400")]
-    public void CreatePermission_WithInvalidProperties_ThrowsValidationHttpException(string description)
+    public async Task CreatePermission_WithInvalidProperties_ThrowsValidationHttpException(string description)
     {
         // arrange
         var permissionsCommandHandler = new PermissionsCommandHandler(_permissionsRepository, _validator);
@@ -77,7 +77,7 @@ public class PermissionsCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await permissionsCommandHandler.CreatePermission(permission);
         }, "Does not throw a HttpException");
@@ -106,14 +106,14 @@ public class PermissionsCommandHandlerTests : IntegrationTestBase
     }
 
     [Test]
-    public void DeletePermission_DoesNotExist_ThrowsCorrectException()
+    public async Task DeletePermission_DoesNotExist_ThrowsCorrectException()
     {
         // arrange
         var permissionsCommandHandler = new PermissionsCommandHandler(_permissionsRepository, _validator);
         var id = "1";
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await permissionsCommandHandler.DeletePermission(id);
         }, "Does not throw HttpException");
@@ -125,7 +125,7 @@ public class PermissionsCommandHandlerTests : IntegrationTestBase
 
     [Test]
     [TestCase(null, TestName = "UpdatePermission_InvalidFormats_DescriptionIsNull_Throws400")]
-    public void UpdatePermission_InvalidFormats_ThrowsCorrectExceptions(string description)
+    public async Task UpdatePermission_InvalidFormats_ThrowsCorrectExceptions(string description)
     {
         // arrange
         var permissionsCommandHandler = new PermissionsCommandHandler(_permissionsRepository, _validator);
@@ -137,7 +137,7 @@ public class PermissionsCommandHandlerTests : IntegrationTestBase
         };
 
         // act
-        var ex = Assert.ThrowsAsync<HttpException>(async () =>
+        var ex = await Assert.ThrowsAsync<HttpException>(async () =>
         {
             await permissionsCommandHandler.UpdatePermission(permission);
         }, "Does not throw a HttpException");
