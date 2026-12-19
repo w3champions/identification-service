@@ -13,7 +13,7 @@ using OpenIddict.Abstractions;
 using System;
 using System.Net;
 using System.Security.Cryptography;
-using IPNetwork = Microsoft.AspNetCore.HttpOverrides.IPNetwork;
+using IPNetwork = System.Net.IPNetwork;
 using W3ChampionsIdentificationService.Blizzard;
 using W3ChampionsIdentificationService.Config;
 using W3ChampionsIdentificationService.Identity.Contracts;
@@ -242,7 +242,7 @@ public class Startup
         app.UseForwardedHeaders(new ForwardedHeadersOptions
         {
             ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
-            KnownNetworks = { new IPNetwork(IPAddress.Parse("172.18.0.0"), 16) }, // Docker network
+            KnownIPNetworks = { new IPNetwork(IPAddress.Parse("172.18.0.0"), 16) }, // Docker network
             KnownProxies = { IPAddress.Parse("212.60.5.180") } // Russia gateway
         });
         app.UseRouting();
